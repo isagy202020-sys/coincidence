@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f2f0e9" />
+<title>COINCIDENCE — Objects for everyday life</title>
+<style>
+:root {
+  --paper: #f2f0e9;
+  --ink: #171815;
+  --muted: #77786f;
+  --line: rgba(23,24,21,.16);
+  --accent: #c5c7c0;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+.site { min-height: 100vh; overflow: hidden; }
+.topbar { height: 58px; padding: 0 5.2vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+.wordmark { font-family: var(--serif); font-size: 21px; letter-spacing: -.055em; text-transform: none; }
+.toplinks { display: flex; gap: 28px; align-items: center; }
+.toplinks a { opacity: .72; transition: opacity .2s; }
+.toplinks a:hover { opacity: 1; }
+.menu-button { display: none; background: none; border: 0; padding: 8px 0; text-transform: uppercase; font-size: 10px; letter-spacing: .15em; }
+.hero { min-height: 590px; padding: 8.5vw 5.2vw 5vw; display: grid; grid-template-columns: 1.05fr .95fr; gap: 4vw; align-items: center; position: relative; }
+.eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(64px, 10.4vw, 156px); letter-spacing: -.085em; line-height: .78; margin: 32px 0 34px; max-width: 760px; }
+.hero h1 em { font-weight: 400; }
+.hero-copy { max-width: 320px; color: #5e6059; font-size: 13px; line-height: 1.8; margin: 0 0 28px; }
+.text-link { display: inline-flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--ink); padding-bottom: 9px; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+.text-link span { font-size: 16px; transition: transform .2s; }
+.text-link:hover span { transform: translateX(5px); }
+.hero-art { min-height: 420px; background: #d8d8d0; position: relative; display: grid; place-items: center; overflow: hidden; }
+.hero-art:before { content: ''; position: absolute; width: 68%; aspect-ratio: 1; border: 1px solid rgba(23,24,21,.17); border-radius: 50%; }
+.hero-art:after { content: ''; position: absolute; width: 82%; height: 1px; background: rgba(23,24,21,.18); transform: rotate(-32deg); }
+.hero-object { width: min(56%, 290px); position: relative; z-index: 1; filter: drop-shadow(0 25px 18px rgba(0,0,0,.12)); }
+.hero-caption { position: absolute; z-index: 2; bottom: 18px; left: 20px; right: 20px; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+.marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 17px 0; white-space: nowrap; overflow: hidden; font-family: var(--serif); font-size: 17px; letter-spacing: .03em; }
+.marquee-track { display: inline-block; min-width: 200%; animation: drift 28s linear infinite; }
+.marquee span { margin: 0 24px; }
+.marquee b { font-family: var(--sans); font-size: 9px; font-weight: 400; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.section { padding: 92px 5.2vw 100px; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 34px; }
+.section-head h2 { font-family: var(--serif); font-size: clamp(42px, 5.4vw, 76px); font-weight: 400; letter-spacing: -.07em; line-height: .9; margin: 14px 0 0; }
+.section-note { color: var(--muted); font-size: 11px; line-height: 1.7; max-width: 220px; text-align: right; }
+.filters { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.filter { border: 1px solid var(--line); background: transparent; padding: 9px 14px; border-radius: 30px; font-size: 9px; text-transform: uppercase; letter-spacing: .13em; cursor: pointer; transition: .2s; }
+.filter.active, .filter:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 16px; }
+.product { min-width: 0; cursor: pointer; }
+.product-visual { aspect-ratio: .82; background: var(--tile, #deded7); display: grid; place-items: center; position: relative; overflow: hidden; transition: background .3s; }
+.product:hover .product-visual { background: var(--tile-hover, #d3d3ca); }
+.product-visual svg { width: 72%; height: 78%; filter: drop-shadow(0 16px 12px rgba(0,0,0,.10)); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.product:hover .product-visual svg { transform: translateY(-7px) scale(1.025); }
+.product-index { position: absolute; top: 14px; left: 15px; font-size: 9px; letter-spacing: .14em; color: rgba(23,24,21,.55); }
+.product-tag { position: absolute; top: 12px; right: 12px; font-size: 8px; letter-spacing: .13em; text-transform: uppercase; border: 1px solid rgba(23,24,21,.22); border-radius: 20px; padding: 6px 9px; }
+.product-info { display: flex; justify-content: space-between; gap: 12px; padding-top: 13px; font-size: 11px; }
+.product-name { letter-spacing: .03em; }
+.product-type { display: block; color: var(--muted); font-size: 9px; margin-top: 6px; letter-spacing: .1em; text-transform: uppercase; }
+.product-price { white-space: nowrap; color: #575951; }
+.about { background: #20221e; color: #f2f0e9; padding: 100px 5.2vw; display: grid; grid-template-columns: .8fr 1.2fr; gap: 7vw; align-items: start; }
+.about .eyebrow { color: #a8aaa1; }
+.about h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7vw, 94px); letter-spacing: -.075em; line-height: .88; margin: 18px 0 0; }
+.about-copy { max-width: 460px; font-family: var(--serif); font-size: clamp(19px, 2.3vw, 29px); line-height: 1.38; color: #deded5; padding-top: 45px; }
+.about-copy p { margin: 0 0 24px; }
+.about-small { font-family: var(--sans); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #a8aaa1; }
+.contact { padding: 90px 5.2vw 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; }
+.contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7vw, 94px); letter-spacing: -.075em; line-height: .87; margin: 18px 0 25px; }
+.contact p { max-width: 300px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.contact-panel { border-top: 1px solid var(--line); padding-top: 18px; }
+.contact-panel label { display: block; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 10px; }
+.contact-panel input, .contact-panel textarea { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 12px 0; font: 12px var(--sans); color: var(--ink); outline: none; margin-bottom: 22px; resize: vertical; }
+.contact-panel input:focus, .contact-panel textarea:focus { border-color: var(--ink); }
+.submit { border: 0; background: var(--ink); color: var(--paper); padding: 15px 20px; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.submit:hover { background: #41443c; }
+.footer { border-top: 1px solid var(--line); padding: 20px 5.2vw 25px; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.footer-mark { font-family: var(--serif); font-size: 17px; letter-spacing: -.05em; text-transform: none; color: var(--ink); }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(10,11,9,.48); display: none; place-items: center; padding: 20px; z-index: 10; }
+.modal-backdrop.open { display: grid; }
+.modal { background: var(--paper); width: min(760px, 100%); display: grid; grid-template-columns: 1fr 1fr; position: relative; max-height: 90vh; overflow: auto; }
+.modal-art { background: #deded7; display: grid; place-items: center; min-height: 390px; }
+.modal-art svg { width: 72%; height: 75%; filter: drop-shadow(0 15px 13px rgba(0,0,0,.12)); }
+.modal-copy { padding: 52px 34px 34px; }
+.modal-copy h3 { font-family: var(--serif); font-size: 39px; font-weight: 400; letter-spacing: -.06em; margin: 17px 0 8px; }
+.modal-copy p { font-size: 12px; line-height: 1.8; color: var(--muted); }
+.modal-price { font-size: 12px; margin: 20px 0 26px; }
+.close { position: absolute; right: 15px; top: 13px; border: 0; background: transparent; font-size: 22px; cursor: pointer; z-index: 1; }
+.modal-action { display: inline-block; border-bottom: 1px solid var(--ink); padding-bottom: 8px; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 20px); background: var(--ink); color: var(--paper); padding: 12px 18px; font-size: 10px; letter-spacing: .1em; opacity: 0; pointer-events: none; transition: .25s; z-index: 20; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 760px) {
+  .topbar { padding: 0 6vw; }
+  .toplinks { display: none; position: absolute; top: 58px; left: 0; right: 0; padding: 18px 6vw; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 5; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .toplinks.open { display: flex; }
+  .menu-button { display: block; }
+  .hero { padding: 76px 6vw 44px; grid-template-columns: 1fr; gap: 42px; }
+  .hero h1 { font-size: clamp(70px, 20vw, 120px); margin: 28px 0; }
+  .hero-art { min-height: 350px; }
+  .section { padding: 70px 6vw 78px; }
+  .section-head { align-items: start; flex-direction: column; }
+  .section-note { text-align: left; }
+  .products { grid-template-columns: repeat(2, 1fr); gap: 26px 10px; }
+  .about { padding: 75px 6vw; grid-template-columns: 1fr; gap: 25px; }
+  .about-copy { padding-top: 0; }
+  .contact { padding: 75px 6vw 60px; grid-template-columns: 1fr; gap: 35px; }
+  .footer { padding: 18px 6vw; flex-wrap: wrap; }
+  .modal { grid-template-columns: 1fr; max-height: 88vh; }
+  .modal-art { min-height: 270px; }
+  .modal-copy { padding: 28px; }
+}
+@media (max-width: 390px) { .products { grid-template-columns: 1fr; } .product-visual { aspect-ratio: .95; } }
+</style>
+</head>
+<body>
+<div class="site">
+  <header class="topbar">
+    <a class="wordmark" href="#top">Coincidence®</a>
+    <nav class="toplinks" id="navLinks"><a href="#collection">Collection</a><a href="#about">Our point of view</a><a href="#contact">Contact</a></nav>
+    <button class="menu-button" id="menuButton" aria-label="Toggle navigation">Menu +</button>
+    <a class="eyebrow" href="#collection">Shop / 01</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Independent essentials · Algeria</div>
+        <h1>Made to<br><em>stand</em><br>apart.</h1>
+        <p class="hero-copy">A considered selection of everyday pieces. Quiet details, confident shapes, and room to be yourself.</p>
+        <a class="text-link" href="#collection">Explore the collection <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Abstract product presentation">
+        <svg class="hero-object" viewBox="0 0 300 340" role="img" aria-label="Minimal hoodie illustration">
+          <defs><linearGradient id="hoodieShade" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#747d75"/><stop offset="1" stop-color="#303d36"/></linearGradient></defs>
+          <path d="M103 50 Q150 4 197 50 L226 73 Q246 87 257 111 L288 291 Q291 309 273 313 L27 313 Q9 309 12 291 L43 111 Q54 87 74 73 Z" fill="url(#hoodieShade)"/>
+          <path d="M103 50 Q150 4 197 50 L181 104 Q150 129 119 104 Z" fill="#28342e"/>
+          <path d="M119 104 Q150 130 181 104" fill="none" stroke="#aeb6ac" stroke-width="2" opacity=".55"/>
+          <path d="M75 74 L119 104 L96 165 L48 120 M225 74 L181 104 L204 165 L252 120" fill="#3e4a42"/>
+          <path d="M120 104 L116 139 M180 104 L184 139" stroke="#c1c6bb" stroke-width="2" opacity=".55"/>
+          <path d="M111 221 Q150 211 189 221 L191 262 Q150 275 109 262 Z" fill="#26322c" opacity=".8"/>
+          <path d="M27 300 Q150 309 273 300" stroke="#aeb6ac" stroke-width="2" opacity=".45" fill="none"/>
+        </svg>
+        <div class="hero-caption"><span>Form / Function</span><span>Est. 2026</span></div>
+      </div>
+    </section>
+    <div class="marquee"><div class="marquee-track"><span>COINCIDENCE®</span><b>—</b><span>EVERYDAY UNIFORM</span><b>✳</b><span>MADE TO BE YOURS</span><b>—</b><span>COINCIDENCE®</span><b>—</b><span>EVERYDAY UNIFORM</span><b>✳</b><span>MADE TO BE YOURS</span><b>—</b></div></div>
+    <section class="section" id="collection">
+      <div class="section-head"><div><div class="eyebrow">01 / Selected pieces</div><h2>The collection.</h2></div><p class="section-note">A small collection of pieces made to move with you. Select an item to see more.</p></div>
+      <div class="filters" role="group" aria-label="Filter products"><button class="filter active" data-filter="all">All pieces</button><button class="filter" data-filter="hoodies">Hoodies</button><button class="filter" data-filter="tops">Tops</button><button class="filter" data-filter="outerwear">Outerwear</button></div>
+      <div class="products" id="productsGrid">
+        <article class="product" data-category="hoodies" data-name="Essential Hoodie" data-type="Heavyweight hoodie" data-price="Price on request" data-color="#303c34" data-bg="#d9d9d1" data-desc="An everyday layer with a relaxed silhouette and considered details. Ask us about available sizes and colours.">
+          <div class="product-visual" style="--tile:#d9d9d1;--tile-hover:#cecec5"><span class="product-index">01 / 04</span><span class="product-tag">Core piece</span>
+            <svg viewBox="0 0 240 280" aria-hidden="true"><path d="M83 43 Q120 3 157 43 L183 62 Q199 73 207 94 L230 244 Q232 259 217 261 L23 261 Q8 259 10 244 L33 94 Q41 73 57 62 Z" fill="#303c34"/><path d="M83 43 Q120 3 157 43 L145 87 Q120 108 95 87 Z" fill="#25312b"/><path d="M95 87 Q120 108 145 87" fill="none" stroke="#c5c7c0" stroke-width="2" opacity=".55"/><path d="M58 63 L95 87 L77 137 L36 102 M182 63 L145 87 L163 137 L204 102" fill="#3a473f"/><path d="M91 184 Q120 177 149 184 L151 216 Q120 226 89 216 Z" fill="#26322c"/><path d="M23 250 Q120 258 217 250" stroke="#c5c7c0" opacity=".4" fill="none"/></svg>
+          </div><div class="product-info"><div><span class="product-name">Essential Hoodie</span><span class="product-type">Heavyweight / Hoodie</span></div><span class="product-price">Enquire ↗</span></div>
+        </article>
+        <article class="product" data-category="outerwear" data-name="Form Leather Jacket" data-type="Leather outerwear" data-price="Price on request" data-color="#242521" data-bg="#d4d0c8" data-desc="A strong outer layer with a clean profile. Contact us for current availability and sizing.">
+          <div class="product-visual" style="--tile:#d4d0c8;--tile-hover:#c9c5bd"><span class="product-index">02 / 04</span><span class="product-tag">Outerwear</span>
+            <svg viewBox="0 0 240 280" aria-hidden="true"><path d="M84 39 L120 58 L156 39 L183 61 L207 91 L229 245 Q231 260 216 261 L24 261 Q9 260 11 245 L33 91 L57 61 Z" fill="#292a26"/><path d="M84 39 L120 58 L156 39 L142 112 L120 135 L98 112 Z" fill="#3c3d37"/><path d="M84 39 L98 112 L120 135 L120 261 M156 39 L142 112 L120 135" fill="none" stroke="#77776d" stroke-width="2"/><path d="M33 91 L78 112 L62 159 L19 124 M207 91 L162 112 L178 159 L221 124" fill="#20211e"/><path d="M75 174 L104 174 L104 201 L75 201 Z M136 174 L165 174 L165 201 L136 201 Z" fill="#3b3c35" stroke="#77776d" stroke-width="1"/><path d="M120 136 L120 253" stroke="#9a998e" opacity=".5"/></svg>
+          </div><div class="product-info"><div><span class="product-name">Form Leather Jacket</span><span class="product-type">Leather / Outerwear</span></div><span class="product-price">Enquire ↗</span></div>
+        </article>
+        <article class="product" data-category="tops" data-name="Daily Graphic Tee" data-type="Cotton t-shirt" data-price="Price on request" data-color="#e5e0d7" data-bg="#c9c9c0" data-desc="An easy everyday tee with a graphic-led point of view. Ask about available prints and sizes.">
+          <div class="product-visual" style="--tile:#c9c9c0;--tile-hover:#bebeb4"><span class="product-index">03 / 04</span><span class="product-tag">Everyday</span>
+            <svg viewBox="0 0 240 280" aria-hidden="true"><path d="M87 39 Q120 59 153 39 L183 56 L220 91 L189 128 L169 111 L181 258 L59 258 L71 111 L51 128 L20 91 L57 56 Z" fill="#e6e1d8"/><path d="M87 39 Q120 76 153 39 L141 84 Q120 100 99 84 Z" fill="#c9c3b8"/><path d="M99 84 Q120 101 141 84" fill="none" stroke="#aaa397" stroke-width="2"/><text x="120" y="163" text-anchor="middle" font-size="13" font-family="Arial" font-weight="bold" letter-spacing="2" fill="#34352f">COINCIDENCE</text><path d="M60 250 Q120 256 180 250" stroke="#bcb6aa" fill="none"/></svg>
+          </div><div class="product-info"><div><span class="product-name">Daily Graphic Tee</span><span class="product-type">Cotton / T-shirt</span></div><span class="product-price">Enquire ↗</span></div>
+        </article>
+        <article class="product" data-category="hoodies" data-name="Studio Hoodie" data-type="Relaxed hoodie" data-price="Price on request" data-color="#ddd7d3" data-bg="#d7d0c8" data-desc="A relaxed hoodie in a soft neutral tone. Message us to check the current drop and sizes.">
+          <div class="product-visual" style="--tile:#d7d0c8;--tile-hover:#ccc5bc"><span class="product-index">04 / 04</span><span class="product-tag">New drop</span>
+            <svg viewBox="0 0 240 280" aria-hidden="true"><path d="M83 43 Q120 3 157 43 L183 62 Q199 73 207 94 L230 244 Q232 259 217 261 L23 261 Q8 259 10 244 L33 94 Q41 73 57 62 Z" fill="#ddd7d3"/><path d="M83 43 Q120 3 157 43 L145 87 Q120 108 95 87 Z" fill="#c9c1bc"/><path d="M95 87 Q120 108 145 87" fill="none" stroke="#a59e98" stroke-width="2"/><path d="M58 63 L95 87 L77 137 L36 102 M182 63 L145 87 L163 137 L204 102" fill="#d4ccc6"/><path d="M91 184 Q120 177 149 184 L151 216 Q120 226 89 216 Z" fill="#c9c1bc"/><text x="120" y="158" text-anchor="middle" font-size="10" font-family="Georgia" fill="#534a43" letter-spacing="1">C.</text><path d="M23 250 Q120 258 217 250" stroke="#aaa19b" opacity=".6" fill="none"/></svg>
+          </div><div class="product-info"><div><span class="product-name">Studio Hoodie</span><span class="product-type">Relaxed / Hoodie</span></div><span class="product-price">Enquire ↗</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="about" id="about"><div><div class="eyebrow">02 / The idea</div><h2>Less noise.<br>More meaning.</h2></div><div class="about-copy"><p>Coincidence is about the pieces you reach for without thinking. A simple uniform, shaped by personal style.</p><div class="about-small">Designed for everyday / Algeria</div></div></section>
+    <section class="contact" id="contact"><div><div class="eyebrow">03 / Get in touch</div><h2>Find your<br>piece.</h2><p>Have a question about a product, sizing, or availability? Send us a message and we'll help you find the right piece.</p></div><form class="contact-panel" id="contactForm"><label for="customerName">Your name</label><input id="customerName" name="name" placeholder="Name" required /><label for="customerMessage">Your message</label><textarea id="customerMessage" name="message" rows="4" placeholder="I'm interested in…" required></textarea><button class="submit" type="submit">Copy enquiry message ↗</button><p style="font-size:9px;margin-top:15px">This demo prepares a message you can paste into Instagram or WhatsApp.</p></form></section>
+  </main>
+  <footer class="footer"><span class="footer-mark">Coincidence®</span><span>Independent essentials</span><span>© 2026 Coincidence</span></footer>
+</div>
+<div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Close">×</button><div class="modal-art" id="modalArt"></div><div class="modal-copy"><div class="eyebrow" id="modalType">Selected piece</div><h3 id="modalTitle">Product name</h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice">Price on request</div><a class="modal-action" href="#contact" id="modalEnquire">Enquire about this piece ↗</a></div></div></div>
+<div class="toast" id="toast">Message copied</div>
+<script>
+const filters = document.querySelectorAll('.filter');
+const products = [...document.querySelectorAll('.product')];
+const modal = document.getElementById('productModal');
+const toast = document.getElementById('toast');
+function showToast(message) { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2300); }
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  const category = button.dataset.filter;
+  products.forEach(product => { product.style.display = category === 'all' || product.dataset.category === category ? '' : 'none'; });
+}));
+products.forEach(product => product.addEventListener('click', () => {
+  document.getElementById('modalTitle').textContent = product.dataset.name;
+  document.getElementById('modalType').textContent = product.dataset.type;
+  document.getElementById('modalDesc').textContent = product.dataset.desc;
+  document.getElementById('modalPrice').textContent = product.dataset.price;
+  const visual = product.querySelector('svg').cloneNode(true);
+  document.getElementById('modalArt').replaceChildren(visual);
+  modal.classList.add('open');
+}));
+function closeModal() { modal.classList.remove('open'); }
+document.getElementById('closeModal').addEventListener('click', closeModal);
+modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+document.getElementById('modalEnquire').addEventListener('click', () => { closeModal(); document.getElementById('customerMessage').value = 'Hi, I am interested in the ' + document.getElementById('modalTitle').textContent + '. Can you share the available sizes and price?'; });
+document.getElementById('menuButton').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+document.getElementById('contactForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = document.getElementById('customerName').value.trim();
+  const message = document.getElementById('customerMessage').value.trim();
+  const text = 'Hello Coincidence, my name is ' + name + '. ' + message;
+  try { await navigator.clipboard.writeText(text); showToast('Enquiry copied — paste it into your chat'); }
+  catch { document.getElementById('customerMessage').value = text; document.getElementById('customerMessage').select(); showToast('Select and copy your enquiry'); }
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
